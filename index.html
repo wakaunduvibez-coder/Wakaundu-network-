@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102b46">
+<title>Wakaûndū Pay Global 13.1</title>
+<style>
+:root{--navy:#102b46;--navy2:#173d5e;--teal:#087f8c;--teal2:#0aa0a5;--bg:#f3f6f9;--card:#fff;--ink:#172b3a;--muted:#718096;--line:#e4ebf0;--gold:#e8b84a;--red:#b93838;--green:#16834b;--shadow:0 8px 26px rgba(16,43,70,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.top{position:sticky;top:0;z-index:10;background:linear-gradient(110deg,var(--navy),var(--navy2));color:white;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 3px 14px #102b4625}.brand{font-weight:850;letter-spacing:.35px}.brand small{display:block;color:#b8dce0;font-size:10px;letter-spacing:1.2px;margin-top:2px}.top button{border:1px solid #ffffff40;background:#ffffff12;color:white;border-radius:12px;padding:9px 12px}
+main{max-width:720px;margin:auto;padding:16px 14px 100px}.view{display:none}.view.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px;box-shadow:var(--shadow)}h1,h2,h3,p{margin-top:0}h2{font-size:19px;margin-bottom:13px}h3{font-size:15px;margin-bottom:10px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.tiny{font-size:11px;color:var(--muted)}
+.hero{background:linear-gradient(135deg,var(--navy),#087f8c);color:white;border-radius:22px;padding:21px;margin-bottom:17px;box-shadow:var(--shadow)}.hero .eyebrow{font-size:11px;color:#cce8eb;letter-spacing:1px}.hero .amount{font-size:32px;font-weight:800;margin:7px 0 2px}.hero .sub{font-size:12px;color:#d3e7e9}.hero-actions{display:flex;gap:9px;margin-top:18px}.hero-actions button{flex:1;background:#ffffff18;border:1px solid #ffffff45;color:white;padding:11px 8px;border-radius:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tile{background:white;border:1px solid var(--line);border-radius:15px;padding:13px 6px;min-height:91px;text-align:center;color:var(--navy);font-size:12px;font-weight:700;box-shadow:0 3px 12px #102b4608}.tile .ico{font-size:24px;display:block;margin-bottom:7px}
+label{display:block;font-size:12px;font-weight:750;margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid #d9e2e8;border-radius:11px;background:#fff;padding:13px;color:var(--ink);outline-color:var(--teal)}textarea{min-height:80px;resize:vertical}.btn{border:0;border-radius:12px;padding:13px 15px;font-weight:750}.primary{background:var(--teal);color:white;width:100%;margin-top:15px}.secondary{background:#e7f3f4;color:var(--teal)}.danger{background:#fff0ef;color:var(--red)}.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}.notice{background:#fff8e4;border:1px solid #f0dfaa;color:#705b1c;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;margin:12px 0}.success{background:#eaf7ef;border:1px solid #ccebd6;color:#17663b;padding:12px;border-radius:12px;font-size:12px}.tabs{position:fixed;bottom:0;left:0;right:0;z-index:15;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px max(8px,env(safe-area-inset-bottom));box-shadow:0 -5px 18px #102b460b}.tabs button{background:none;border:0;color:#788796;font-size:10px;min-width:52px;padding:3px}.tabs button span{display:block;font-size:20px;margin-bottom:3px}.tabs button.active{color:var(--teal);font-weight:800}
+.listrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.listrow:last-child{border:0}.pill{display:inline-block;border-radius:99px;padding:4px 8px;background:#eef3f6;color:#536577;font-size:10px;font-weight:800}.auth{max-width:460px;margin:25px auto}.authlogo{font-size:22px;font-weight:900;color:var(--navy)}.authlogo small{display:block;color:var(--teal);font-size:10px;letter-spacing:1.3px}.link{border:0;background:none;color:var(--teal);font-weight:800;padding:5px}.empty{text-align:center;color:var(--muted);font-size:13px;padding:22px 8px}.receipt{border:1px dashed #a8bac5;border-radius:13px;padding:14px;margin-top:12px}.toast{position:fixed;left:6%;right:6%;bottom:86px;background:#152d42;color:white;border-radius:12px;padding:13px;text-align:center;z-index:30;display:none;font-size:13px;box-shadow:var(--shadow)}
+@media(min-width:600px){main{padding-top:22px}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">WAKAÛNDŪ PAY GLOBAL<small>YOUR MONEY. YOUR NETWORK.</small></div><button onclick="go('profile')">👤 Account</button></header>
+<main>
+<section id="welcome" class="view active">
+ <div class="auth card">
+  <div class="authlogo">Wakaûndū Pay Global<small>CUSTOMER SERVICES · VERSION 13.1</small></div>
+  <h2 style="margin-top:22px">Welcome</h2><p class="muted">Sign in to your customer account or create a new local demo account.</p>
+  <label>Phone number</label><input id="loginPhone" type="tel" placeholder="+2547XXXXXXXX" autocomplete="tel">
+  <label>Password</label><input id="loginPass" type="password" placeholder="Password" autocomplete="current-password">
+  <button class="btn primary" onclick="login()">Sign in</button>
+  <p class="muted" style="text-align:center;margin:14px 0 0">New to Wakaûndū Pay? <button class="link" onclick="go('register')">Create account</button></p>
+  <div class="notice">Customer interface preview. This version stores demo data on this device only. It does not hold, send or receive real money.</div>
+ </div>
+</section>
+<section id="register" class="view">
+ <div class="card"><h2>Create customer account</h2><p class="muted">Enter your details to create a local demo profile.</p>
+ <label>Full name</label><input id="regName" autocomplete="name" placeholder="Your full name">
+ <label>Phone number with country code</label><input id="regPhone" type="tel" placeholder="+2547XXXXXXXX">
+ <label>Email (optional)</label><input id="regEmail" type="email" placeholder="you@example.com">
+ <label>Create password (8+ characters)</label><input id="regPass" type="password" minlength="8" placeholder="Create password">
+ <label>Confirm password</label><input id="regConfirm" type="password" placeholder="Repeat password">
+ <button class="btn primary" onclick="register()">Create account</button><p class="muted" style="margin-top:12px">Already registered? <button class="link" onclick="go('welcome')">Sign in</button></p>
+ </div>
+</section>
+<section id="home" class="view">
+ <div class="hero"><div class="eyebrow">MY WALLET · DEMO BALANCE</div><div class="amount" id="balance">KES 0.00</div><div class="sub">Customer: <span id="homeName">Guest</span> · <span id="homePhone">—</span></div><div class="hero-actions"><button onclick="go('deposit')">＋ Deposit</button><button onclick="go('send')">↗ Send</button><button onclick="go('receive')">↙ Receive</button></div></div>
+ <div class="notice">Demo mode: displayed balances and requests are not real funds. Real M-PESA payments require a secure backend and approved Daraja credentials.</div>
+ <h2>Quick services</h2><div class="grid">
+ <button class="tile" onclick="go('deposit')"><span class="ico">➕</span>Deposit</button><button class="tile" onclick="go('withdraw')"><span class="ico">🏧</span>Withdraw</button><button class="tile" onclick="go('send')"><span class="ico">📤</span>Send money</button><button class="tile" onclick="go('receive')"><span class="ico">📥</span>Receive</button><button class="tile" onclick="go('airtime')"><span class="ico">📱</span>Airtime</button><button class="tile" onclick="go('history')"><span class="ico">📋</span>History</button><button class="tile" onclick="go('goods')"><span class="ico">🛍️</span>Buy goods</button><button class="tile" onclick="go('paybill')"><span class="ico">🧾</span>PayBill</button><button class="tile" onclick="go('savings')"><span class="ico">🐖</span>Savings</button><button class="tile" onclick="go('chama')"><span class="ico">👥</span>Chama</button><button class="tile" onclick="go('support')"><span class="ico">💬</span>Support</button><button class="tile" onclick="go('profile')"><span class="ico">👤</span>Profile</button></div>
+ <div class="card" style="margin-top:17px"><h3>Recent activity</h3><div id="recent" class="empty">No activity yet.</div></div>
+  </section>
+  <section id="deposit" class="view"><div class="card"><h2>Deposit money</h2><p class="muted">Prepare a demo deposit request.</p><label>Amount (KES)</label><input id="depositAmount" type="number" min="1" step="1" placeholder="e.g. 500"><label>Payment method</label><select id="depositMethod"><option>M-PESA STK Push (integration pending)</option><option>Airtel Money (integration pending)</option></select><label>Phone number</label><input id="depositPhone" type="tel" placeholder="+2547XXXXXXXX"><button class="btn primary" onclick="request('Deposit','depositAmount','depositPhone')">Continue</button><div class="notice">No STK Push is sent from this standalone file. A backend endpoint and Daraja credentials are required.</div></div></section>
+<section id="send" class="view"><div class="card"><h2>Send money</h2><label>Recipient phone number</label><input id="sendPhone" type="tel" placeholder="+2547XXXXXXXX"><label>Network</label><select id="sendNetwork"><option>Wakaûndū Pay</option><option>Safaricom M-PESA</option><option>Airtel Money</option><option>International (provider integration required)</option></select><label>Amount (KES)</label><input id="sendAmount" type="number" min="1" placeholder="Amount"><label>Reason (optional)</label><input id="sendNote" placeholder="Payment description"><button class="btn primary" onclick="request('Send money','sendAmount','sendPhone')">Review request</button><div class="notice">This records a demo request only. It does not transfer funds.</div></div></section>
+<section id="receive" class="view"><div class="card"><h2>Receive money</h2><label>Your receiving phone number</label><input id="receivePhone" type="tel" placeholder="+2547XXXXXXXX"><label>Network</label><select id="receiveNetwork"><option>Wakaûndū Pay</option><option>Safaricom M-PESA</option><option>Airtel Money</option></select><button class="btn primary" onclick="receiveDetails()">Show receiving details</button><div id="receiveOutput"></div><div class="notice">A receiving number is not proof of a completed payment. Live collections need provider confirmation.</div></div></section>
+<section id="withdraw" class="view"><div class="card"><h2>Withdraw money</h2><label>Phone number</label><input id="withdrawPhone" type="tel" placeholder="+2547XXXXXXXX"><label>Network</label><select><option>Safaricom M-PESA</option><option>Airtel Money</option></select><label>Amount (KES)</label><input id="withdrawAmount" type="number" min="1" placeholder="Amount"><button class="btn primary" onclick="request('Withdrawal','withdrawAmount','withdrawPhone')">Submit withdrawal request</button><div class="notice">Payouts require a verified merchant account and secure provider integration.</div></div></section>
+<section id="airtime" class="view"><div class="card"><h2>Buy airtime</h2><label>Phone number</label><input id="airtimePhone" type="tel" placeholder="+2547XXXXXXXX"><label>Network</label><select id="airtimeNetwork"><option>Safaricom</option><option>Airtel</option><option>Other</option></select><label>Amount (KES)</label><input id="airtimeAmount" type="number" min="1" placeholder="Amount"><button class="btn primary" onclick="request('Airtime','airtimeAmount','airtimePhone')">Continue</button><div class="notice">Airtime vending is not connected in this preview.</div></div></section>
+<section id="goods" class="view"><div class="card"><h2>Buy goods</h2><label>Business Till number</label><input id="goodsTill" placeholder="Till number"><label>Amount (KES)</label><input id="goodsAmount" type="number" min="1" placeholder="Amount"><button class="btn primary" onclick="request('Buy goods','goodsAmount','goodsTill')">Continue</button><div class="notice">Merchant payments require a live payment provider connection.</div></div></section>
+<section id="paybill" class="view"><div class="card"><h2>PayBill</h2><label>Business PayBill number</label><input id="billNumber" placeholder="PayBill number"><label>Account/reference number</label><input id="billAccount" placeholder="Account number"><label>Amount (KES)</label><input id="billAmount" type="number" min="1" placeholder="Amount"><button class="btn primary" onclick="request('PayBill','billAmount','billNumber')">Continue</button></div></section>
+<section id="savings" class="view"><div class="card"><h2>Personal savings</h2><p class="muted">Track a savings goal locally on this device.</p><label>Savings goal name</label><input id="goalName" placeholder="e.g. School fees"><label>Target amount (KES)</label><input id="goalTarget" type="number" min="1" placeholder="Target"><label>Amount saved (demo)</label><input id="goalSaved" type="number" min="0" placeholder="Saved so far"><button class="btn primary" onclick="saveGoal()">Save goal</button><div id="goalOutput" style="margin-top:14px"></div><div class="notice">This is a tracking tool, not a deposit account. No funds are held.</div></div></section>
+<section id="chama" class="view"><div class="card"><h2>Chama savings</h2><label>Group name</label><input id="chamaName" placeholder="Enter group name"><label>Your contribution (KES)</label><input id="chamaAmount" type="number" min="1" placeholder="Contribution"><button class="btn primary" onclick="createChama()">Create demo group</button><div id="chamaList" style="margin-top:14px"></div><div class="notice">Group records are stored only on this device. Real pooled savings require regulated financial arrangements and secure backend controls.</div></div></section>
+<section id="history" class="view"><div class="card"><h2>Transaction history</h2><p class="muted">Requests recorded on this device. Statuses are clearly marked DEMO.</p><div id="historyList" class="empty">No requests recorded.</div></div></section>
+<section id="profile" class="view"><div class="card"><h2>My profile</h2><div class="listrow"><span>Full name</span><strong id="profileName">—</strong></div><div class="listrow"><span>Phone</span><strong id="profilePhone">—</strong></div><div class="listrow"><span>Email</span><strong id="profileEmail">—</strong></div><div class="listrow"><span>Verification</span><span class="pill">Not verified</span></div><div class="notice">Do not store identity documents, card details, PINs or sensitive financial credentials in this local demo.</div><button class="btn secondary" style="width:100%" onclick="go('support')">Contact support</button><button class="btn danger" style="width:100%;margin-top:10px" onclick="logout()">Sign out</button></div></section>
+<section id="support" class="view"><div class="card"><h2>Customer support</h2><p class="muted">Contact details can be configured when your official support channels are ready.</p><label>What do you need help with?</label><select id="supportTopic"><option>Account access</option><option>Deposit or payment</option><option>Transaction query</option><option>Chama or savings</option><option>Other</option></select><label>Message</label><textarea id="supportMessage" placeholder="Describe how we can help"></textarea><button class="btn primary" onclick="supportSend()">Save support request</button><p class="tiny" style="margin-top:12px">This preview saves the request locally. It does not send it to a support team.</p></div></section>
+</main>
+<nav class="tabs hidden" id="tabs">
+<button class="active" data-go="home" onclick="go('home',this)"><span>⌂</span>Home</button>
+<button data-go="send" onclick="go('send',this)"><span>↗</span>Send</button>
+<button data-go="history" onclick="go('history',this)"><span>▤</span>History</button>
+<button data-go="savings" onclick="go('savings',this)"><span>♡</span>Savings</button>
+<button data-go="profile" onclick="go('profile',this)"><span>☻</span>Profile</button>
+</nav><div id="toast" class="toast"></div>
+<script>
+const KEY='wakaunduPay131';
+let state=loadState(), current=null, toastTimer;
+
+function loadState(){
+ try{return JSON.parse(localStorage.getItem(KEY))||{customers:[],transactions:[],goals:[],chamas:[],support:[]}}
+ catch(e){return{customers:[],transactions:[],goals:[],chamas:[],support:[]}}
+}
+
+function persist(){localStorage.setItem(KEY,JSON.stringify(state))}
+
+function esc(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+}
+
+function money(n){
+ return Number(n||0).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2})
+}
+
+function toast(msg){
+ const t=document.getElementById('toast');
+ t.textContent=msg;
+ t.style.display='block';
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.style.display='none',3200)
+}
+
+function go(id,btn){
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+ const p=document.getElementById(id);
+ if(!p)return;
+ p.classList.add('active');
+ document.getElementById('tabs').classList.toggle('hidden',['welcome','register'].includes(id)||!current);
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.go===id));
+ if(id==='home')renderHome();
+ if(id==='history')renderHistory();
+ if(id==='profile')renderProfile();
+ if(id==='chama')renderChamas();
+ window.scrollTo(0,0)
+}
+
+function register(){
+ const name=document.getElementById('regName').value.trim();
+ const phone=document.getElementById('regPhone').value.trim();
+ const email=document.getElementById('regEmail').value.trim();
+ const pass=document.getElementById('regPass').value;
+ const confirm=document.getElementById('regConfirm').value;
+
+ if(!name||!phone||!pass)return toast('Please complete the required fields.');
+ if(pass.length<8)return toast('Password must be at least 8 characters.');
+ if(pass!==confirm)return toast('Passwords do not match.');
+ if(state.customers.some(c=>c.phone===phone))return toast('That phone number already has a local account.');
+
+ const c={id:Date.now(),name,phone,email,password:pass};
+ state.customers.push(c);
+ persist();
+ current=c;
+ enter();
+ toast('Demo customer account created on this device.')
+}
+
+function login(){
+ const phone=document.getElementById('loginPhone').value.trim();
+ const pass=document.getElementById('loginPass').value;
+ const c=state.customers.find(x=>x.phone===phone&&x.password===pass);
+ if(!c)return toast('Account not found on this device. Create a demo account or use the device where it was registered.');
+ current=c;
+ enter();
+ toast('Signed in to local demo account.')
+}
+
+function enter(){
+ document.getElementById('homeName').textContent=current.name;
+ document.getElementById('homePhone').textContent=current.phone;
+ document.getElementById('receivePhone').value=current.phone;
+ go('home')
+}
+
+function logout(){
+ current=null;
+ go('welcome');
+ toast('Signed out.')
+}
+
+function addTx(type,amount,recipient){
+ const tx={
+  id:'WP-'+Date.now(),
+  type,
+  amount:Number(amount),
+  recipient:recipient||'',
+  date:new Date().toLocaleString(),
+  status:'DEMO ONLY',
+  customer:current?.id
+ };
+ state.transactions.unshift(tx);
+ persist();
+ return tx
+}
+
+function request(type,amountId,recipientId){
+ if(!current)return go('welcome');
+ const amount=Number(document.getElementById(amountId)?.value||0);
+ const recipient=document.getElementById(recipientId)?.value.trim()||'';
+
+ if(!Number.isFinite(amount)||amount<=0)return toast('Enter a valid amount.');
+ if(!recipient)return toast('Enter the recipient or reference number.');
+
+ const tx=addTx(type,amount,recipient);
+ showReceipt(tx);
+ toast('Demo request recorded. No money moved.')
+}
+
+function showReceipt(tx){
+ const old=document.getElementById('receiptBox');
+ if(old)old.remove();
+
+ const box=document.createElement('div');
+ box.id='receiptBox';
+ box.className='receipt';
+ box.innerHTML=
+ '<strong>Request receipt</strong>'+
+ '<div class="listrow"><span>Reference</span><strong>'+esc(tx.id)+'</strong></div>'+
+ '<div class="listrow"><span>Service</span><strong>'+esc(tx.type)+'</strong></div>'+
+ '<div class="listrow"><span>Amount</span><strong>KES '+money(tx.amount)+'</strong></div>'+
+ '<div class="listrow"><span>Status</span><span class="pill">DEMO ONLY</span></div>';
+
+ document.querySelector('.view.active .card')?.appendChild(box)
+}
+
+function receiveDetails(){
+ const phone=document.getElementById('receivePhone').value.trim();
+ if(!phone)return toast('Enter your receiving number.');
+
+ document.getElementById('receiveOutput').innerHTML=
+ '<div class="receipt"><strong>Receiving details</strong>'+
+ '<p style="margin:8px 0 0">Number: '+esc(phone)+
+ '<br>Network: '+esc(document.getElementById('receiveNetwork').value)+'</p>'+
+ '<p class="tiny">This is not a confirmed payment instruction. Verify all details through an approved provider.</p></div>'
+}
+
+function saveGoal(){
+ const name=document.getElementById('goalName').value.trim();
+ const target=Number(document.getElementById('goalTarget').value);
+ const saved=Number(document.getElementById('goalSaved').value||0);
+
+ if(!name||target<=0||saved<0)return toast('Enter a goal name and valid target.');
+
+ state.goals.push({name,target,saved,customer:current?.id});
+ persist();
+
+ document.getElementById('goalOutput').innerHTML=
+ '<div class="success">'+esc(name)+': KES '+money(saved)+' saved of KES '+money(target)+'.</div>';
+
+ toast('Savings goal saved on this device.')
+}
+
+function createChama(){
+ const name=document.getElementById('chamaName').value.trim();
+ const amount=Number(document.getElementById('chamaAmount').value);
+
+ if(!name||amount<=0)return toast('Enter a group name and contribution amount.');
+
+ state.chamas.push({name,amount,date:new Date().toLocaleDateString(),customer:current?.id});
+ persist();
+ renderChamas();
+ toast('Demo group created. No funds collected.')
+}
+
+function renderChamas(){
+ const el=document.getElementById('chamaList');
+ const mine=state.chamas.filter(c=>c.customer===current?.id);
+
+ el.innerHTML=mine.length
+ ?mine.map(c=>'<div class="listrow"><div><strong>'+esc(c.name)+'</strong><div class="tiny">Created '+esc(c.date)+'</div></div><strong>KES '+money(c.amount)+'</strong></div>').join('')
+ :'<div class="empty">No groups created yet.</div>'
+}
+
+function renderHome(){
+ document.getElementById('homeName').textContent=current?.name||'Guest';
+ document.getElementById('homePhone').textContent=current?.phone||'—';
+
+ const mine=state.transactions.filter(t=>t.customer===current?.id);
+
+ document.getElementById('recent').innerHTML=mine.length
+ ?mine.slice(0,3).map(t=>'<div class="listrow"><div><strong>'+esc(t.type)+'</strong><div class="tiny">'+esc(t.date)+'</div></div><strong>KES '+money(t.amount)+'</strong></div>').join('')
+ :'<div class="empty">No activity yet.</div>'
+}
+
+function renderHistory(){
+ const mine=state.transactions.filter(t=>t.customer===current?.id);
+
+ document.getElementById('historyList').innerHTML=mine.length
+ ?mine.map(t=>'<div class="listrow"><div><strong>'+esc(t.type)+'</strong><div class="tiny">'+esc(t.date)+' · '+esc(t.id)+'</div><span class="pill">DEMO ONLY</span></div><strong>KES '+money(t.amount)+'</strong></div>').join('')
+ :'<div class="empty">No requests recorded.</div>'
+}
+
+function renderProfile(){
+ document.getElementById('profileName').textContent=current?.name||'—';
+ document.getElementById('profilePhone').textContent=current?.phone||'—';
+ document.getElementById('profileEmail').textContent=current?.email||'—'
+}
+
+function supportSend(){
+ const message=document.getElementById('supportMessage').value.trim();
+ if(!message)return toast('Write a message first.');
+
+ state.support.push({
+  topic:document.getElementById('supportTopic').value,
+  message,
+  date:new Date().toLocaleString(),
+  customer:current?.id
+ });
+
+ persist();
+ document.getElementById('supportMessage').value='';
+ toast('Support request saved locally; it has not been sent.')
+}
+</script>
+</body>
+</html>
